@@ -84,13 +84,13 @@ sensitivity <- function(d, controls, benchmark, times = 1) {
   fit <- summary(lm(reformulate(c("attended", controls), "trust"), d))
   b <- fit$coefficients["attended", ]
   df <- fit$df[2]
-  partial <- function(t) t^2 / (t^2 + df)
+  partial <- function(m, v) with(list(t = m$coefficients[v, "t value"]), t^2 / (t^2 + m$df[2]))
   robustness <- function(f2) (sqrt(f2^2 + 4 * f2) - f2) / 2
   f <- abs(b[["t value"]]) / sqrt(df)
   f_sig <- max(0, f - qt(0.975, df - 1) / sqrt(df - 1))
-  # A confounder `times` as strong as the benchmark variable.
-  r2_dx <- partial(summary(lm(reformulate(controls, "attended"), d))$coefficients[benchmark, "t value"])
-  r2_yx <- partial(fit$coefficients[benchmark, "t value"])
+  # Partial R2 of a confounder `times` as strong as the benchmark, with treatment and outcome.
+  r2_dx <- partial(summary(lm(reformulate(controls, "attended"), d)), benchmark)
+  r2_yx <- partial(fit, benchmark)
   r2_dz <- times * r2_dx / (1 - r2_dx)
   r2_zx <- times * r2_dx^2 / ((1 - times * r2_dx) * (1 - r2_dx))
   if (r2_dz >= 1 || r2_zx >= 1) stop("sensitivity: benchmark too strong for this multiple")
