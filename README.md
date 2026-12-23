@@ -3,7 +3,7 @@
 Research protocols for political science. Each skill can be read independently. The executable examples use synthetic data.
 
 - [polsci-elections](skills/polsci-elections/SKILL.md) — Audit turnout and party vote shares across elections
-- [polsci-survey](skills/polsci-survey/SKILL.md) — Compare political attitudes across survey waves
+- [polsci-survey](skills/polsci-survey/SKILL.md) — Measure political attitudes and compare them across waves and countries
 - [polsci-parties](skills/polsci-parties/SKILL.md) — Harmonize parties and coalitions across datasets
 - [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Design and review studies of reforms, close elections and conjoint experiments
 - [polsci-process-tracing](skills/polsci-process-tracing/SKILL.md) — Evaluate competing mechanisms in a political case study
@@ -54,12 +54,16 @@ A joint list keeps its 210 votes as one unit. A naive join counts them twice and
 
 How to treat joint lists and splits is a research choice. The script prints the option used and its alternatives, saves them in `result-choices.csv`, and accepts `--allocate=previous_votes` and `--splits=combined`. With splits combined, the Liberal Union gains 2 points in 2022 instead of losing 11.
 
-The survey example also needs only R. The second command must end with `OK: survey example and 7 failure cases`.
+The survey examples exist in R and in Stata. The last R command must end with `OK: survey examples and 13 failure cases`, and each do-file prints `OK: Stata matches the expected values`.
 
     Rscript --vanilla skills/polsci-survey/examples/compare.R
+    Rscript --vanilla skills/polsci-survey/examples/measure.R
+    Rscript --vanilla skills/polsci-survey/examples/vignettes.R
+    Rscript --vanilla skills/polsci-survey/examples/list.R
     Rscript --vanilla skills/polsci-survey/examples/check.R
+    stata-se -b do skills/polsci-survey/examples/measure.do skills/polsci-survey/examples
 
-It compares trust in parliament across two waves. In wave 1 the scale is reversed, and "don't know" is coded 88. In country Y the raw codes show the share scoring 6 to 10 rising from 27% to 67%. After recoding and weighting it falls from 72% to 50%, with a standard error of 13.6 points for the change. The script accepts `--outcome=mean`, `--dontknow=denominator` and `--pool=countries_equal` or `--pool=population`, and saves the options used.
+The first compares trust in parliament across two waves. In wave 1 the scale is reversed, and "don't know" is coded 88. In country Y the raw codes show the share scoring 6 to 10 rising from 27% to 67%. After recoding and weighting it falls from 72% to 50%, with a standard error of 13.6 points for the change. The script accepts `--outcome=mean`, `--dontknow=denominator` and `--pool=countries_equal` or `--pool=population`, and saves the options used. The other three test whether two countries can be compared on a scale, correct for a different use of the answers with vignettes, and estimate a sensitive behavior with a list experiment.
 
 The causal design examples need only R. The last command must end with `OK: causal-design examples and 11 failure cases`.
 
