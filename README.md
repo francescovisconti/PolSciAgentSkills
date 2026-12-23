@@ -7,7 +7,7 @@ Research protocols for political science. Each skill can be read independently. 
 - [polsci-parties](skills/polsci-parties/SKILL.md) — Harmonize parties and coalitions across datasets
 - [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Design and review studies of reforms, close elections and conjoint experiments
 - [polsci-process-tracing](skills/polsci-process-tracing/SKILL.md) — Evaluate competing mechanisms in a political case study
-- [polsci-political-text](skills/polsci-political-text/SKILL.md) — Validate coding of speeches or manifestos
+- [polsci-political-text](skills/polsci-political-text/SKILL.md) — Code political texts, with or without a language model, and validate the labels
 - [polsci-replication](skills/polsci-replication/SKILL.md) — Reconcile R and Stata estimates
 
 ## Acknowledgments
@@ -62,9 +62,16 @@ The causal design examples need only R. The last command must end with `OK: caus
 
 They cover a reform adopted in different years, narrowly won seats and a candidate-choice experiment. In the staggered example the true average effect is 2.11 points. The group-time estimate is 1.88 and two-way fixed effects give 1.50. Each script accepts other research choices, listed at the top of the file.
 
+The political text example needs only R and calls no language model: its labels are synthetic. The second command must end with `OK: political-text example and 7 failure cases`.
+
+    Rscript --vanilla skills/polsci-political-text/examples/validate.R
+    Rscript --vanilla skills/polsci-political-text/examples/check.R
+
+The model labels put the gap between two parties at 11.2 points. The true gap is 4.6. Corrected with a sample coded by people, the estimate is 2.5 with a standard error of 3.0.
+
 ## Contribute
 
-Use polsci-parties, polsci-survey and polsci-causal-design as models. State every methodological default with its alternatives, and leave the decision to the researcher. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
+Use polsci-parties, polsci-survey, polsci-causal-design and polsci-political-text as models. State every methodological default with its alternatives, and leave the decision to the researcher. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
 
 ## License and citation
 
