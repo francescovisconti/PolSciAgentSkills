@@ -1,0 +1,12 @@
+old_code,new_code,old_share,common_code,change,evidence
+101,120,1,120,merger,synthetic
+102,120,1,120,merger,synthetic
+103,103,1,103,none,synthetic
+104,104,1,104,none,synthetic
+105,105,1,105,none,synthetic
+106,106,1,106,none,synthetic
+107,107,1,107,none,synthetic
+108,108,1,108,none,synthetic
+109,109,1,109,none,synthetic
+110,111,0.7,110,split,synthetic
+110,112,0.3,110,split,synthetic

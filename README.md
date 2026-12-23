@@ -37,6 +37,14 @@ Restart the session. Ask Codex for $polsci-elections or invoke /polsci-elections
 
 Alternatively use a fresh Stata session in this directory and run `do examples/run.do`. The do-file clears memory. Use a clean folder to avoid stale output. The check requires both exports and absolute differences below 1e-8 percentage points. The demo assumes one vote per ballot, stable districts and complete counts. No external R or Stata packages required.
 
+A longer election example compares two elections in which municipalities merge and split. The R check must end with `OK: elections example and 7 failure cases`, and the Stata file prints `OK: Stata matches the expected values`.
+
+    Rscript --vanilla skills/polsci-elections/examples/compare.R
+    Rscript --vanilla skills/polsci-elections/examples/check.R
+    stata-se -b do skills/polsci-elections/examples/compare.do skills/polsci-elections/examples
+
+Turnout rises by 3.0 points among registered voters and falls by 2.7 points in the voting-age population. The scripts accept other definitions, listed at the top of each file.
+
 The party example needs only R. The second command must end with `OK: parties example and 7 failure cases`.
 
     Rscript --vanilla skills/polsci-parties/examples/harmonize.R
@@ -71,7 +79,7 @@ The model labels put the gap between two parties at 11.2 points. The true gap is
 
 ## Contribute
 
-Use polsci-parties, polsci-survey, polsci-causal-design and polsci-political-text as models. State every methodological default with its alternatives, and leave the decision to the researcher. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
+Use any skill with an examples folder as a model. State every methodological default with its alternatives, and leave the decision to the researcher. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
 
 ## License and citation
 
