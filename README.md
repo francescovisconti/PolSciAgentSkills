@@ -46,9 +46,16 @@ A joint list keeps its 210 votes as one unit. A naive join counts them twice and
 
 How to treat joint lists and splits is a research choice. The script prints the option used and its alternatives, saves them in `result-choices.csv`, and accepts `--allocate=previous_votes` and `--splits=combined`. With splits combined, the Liberal Union gains 2 points in 2022 instead of losing 11.
 
+The survey example also needs only R. The second command must end with `OK: survey example and 7 failure cases`.
+
+    Rscript --vanilla skills/polsci-survey/examples/compare.R
+    Rscript --vanilla skills/polsci-survey/examples/check.R
+
+It compares trust in parliament across two waves. In wave 1 the scale is reversed, and "don't know" is coded 88. In country Y the raw codes show the share scoring 6 to 10 rising from 27% to 67%. After recoding and weighting it falls from 72% to 50%, with a standard error of 13.6 points for the change. The script accepts `--outcome=mean`, `--dontknow=denominator` and `--pool=countries_equal` or `--pool=population`, and saves the options used.
+
 ## Contribute
 
-Use polsci-parties as the model. State every methodological default with its alternatives, and leave the decision to the researcher. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
+Use polsci-parties and polsci-survey as models. State every methodological default with its alternatives, and leave the decision to the researcher. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
 
 ## License and citation
 
