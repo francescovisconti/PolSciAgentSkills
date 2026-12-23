@@ -24,7 +24,7 @@ if !inlist("`purpose'", "typical", "deviant", "influential", "extreme_x", "diver
 }
 display as text "Research choices: purpose=`purpose' model=`model'"
 
-import delimited using "`here'/regions.csv", clear varnames(1)
+import delimited using "`here'/regions.csv", clear varnames(1) asdouble
 isid region
 foreach v of varlist share unemployment foreign north plant_closure {
     assert !missing(`v')
