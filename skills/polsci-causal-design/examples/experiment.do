@@ -84,7 +84,7 @@ else display as text "Instrument too weak: the Anderson-Rubin interval is not bo
 
 * 8. Randomization inference: draw precincts again within each town, under the
 *    hypothesis that canvassing changed no vote. Same test for ITT and LATE.
-scalar p = 2 * ttail(G - 1, abs(b_`quantity' / se_`quantity'))
+scalar p_value = 2 * ttail(G - 1, abs(b_`quantity' / se_`quantity'))
 if "`inference'" == "randomization" {
     set seed 20261223
     bysort town precinct (voter): generate byte first = _n == 1
@@ -103,15 +103,16 @@ if "`inference'" == "randomization" {
         }
         if abs(_b[z]) >= abs(b_itt) - 1e-12 local ++extreme
     }
-    scalar p = (1 + `extreme') / 1001
+    scalar p_value = (1 + `extreme') / 1001
 }
 display as text _newline "Effect on turnout, `quantity': " as result %6.4f b_`quantity' ///
-    as text " (SE " as result %6.4f se_`quantity' as text ", `inference' p = " as result %6.4f p as text ")"
+    as text " (SE " as result %6.4f se_`quantity' as text ", `inference' p = " as result %6.4f p_value as text ")"
 
 * 9. With the default controls, compare with the values from experiment.R
 if "`adjust'" == "none" {
     assert reldif(b_itt, 0.0592105365) < 1e-6 & reldif(se_itt, 0.01771703201) < 1e-6
     assert reldif(b_late, 0.1140698102) < 1e-6 & reldif(se_late, 0.03382945811) < 1e-6
+    if "`quantity'" == "itt" & "`inference'" == "cluster" assert reldif(p_value, 0.001447907994) < 1e-6
     assert reldif(ar_low, 0.04605824877) < 1e-6 & reldif(ar_high, 0.1815701588) < 1e-6
     display as result "OK: Stata matches the expected values"
 }
