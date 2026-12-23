@@ -1,0 +1,9 @@
+*.log
+result-*.csv
+data/
+.env
+.Rhistory
+.RData
+.DS_Store
+.agents/
+.claude/

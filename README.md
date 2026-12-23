@@ -1,0 +1,42 @@
+# PolSciAgentSkills · 0.1.0
+
+Research protocols for political science. Each skill can be read independently. The executable example uses synthetic election returns.
+
+- [polsci-elections](skills/polsci-elections/SKILL.md) — Audit turnout and party vote shares across elections
+- [polsci-survey](skills/polsci-survey/SKILL.md) — Compare political attitudes across survey waves
+- [polsci-parties](skills/polsci-parties/SKILL.md) — Harmonize parties and coalitions across datasets
+- [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Review a political reform or staggered policy evaluation
+- [polsci-process-tracing](skills/polsci-process-tracing/SKILL.md) — Evaluate competing mechanisms in a political case study
+- [polsci-political-text](skills/polsci-political-text/SKILL.md) — Validate coding of speeches or manifestos
+- [polsci-replication](skills/polsci-replication/SKILL.md) — Reconcile R and Stata estimates
+
+## Acknowledgments
+
+PolSciAgentSkills draws on two projects in economics:
+
+- [Antonio Mele — awesome-econ-ai-stuff](https://github.com/meleantonio/awesome-econ-ai-stuff) inspired the modular catalog organized around research tasks.
+- [Jonas Weinert — EconAgentSkills](https://github.com/JonasWeinert/EconAgentSkills) inspired the reproducibility checks and the practice of reserving key methodological decisions for the researcher.
+
+The political science protocols and synthetic election example were written for this project. Neither upstream repository is required to run them.
+
+## Quick start
+
+In ChatGPT or Claude attach Chat.md and examples/votes.csv to a dedicated project or conversation. Ask “Apply polsci-elections. Show national turnout and the unweighted district mean for 2020. Explain why they differ.” Expect 75% versus 70%. Use polsci-replication for an independent review.
+
+For Codex and Claude Code run from this directory on macOS or Linux. Supply another project path as the argument to install there.
+
+    sh install.sh .
+
+Restart the session. Ask Codex for $polsci-elections or invoke /polsci-elections in Claude Code. The installer skips existing skills. For updates compare copies manually.
+
+## Reproduce from the repository root
+
+    Rscript --vanilla examples/run.R
+    stata-se -b do examples/run.do
+    Rscript --vanilla examples/check.R
+
+Alternatively use a fresh Stata session in this directory and run `do examples/run.do`. The do-file clears memory. Use a clean folder to avoid stale output. The check requires both exports and absolute differences below 1e-8 percentage points. The demo assumes one vote per ballot, stable districts and complete counts. No external R or Stata packages required.
+
+## Contribute
+
+Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
