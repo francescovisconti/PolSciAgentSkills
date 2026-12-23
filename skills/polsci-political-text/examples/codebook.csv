@@ -1,0 +1,5 @@
+category,definition,include,exclude,borderline_example,borderline_decision
+economy,"Growth, jobs, taxes, trade, public debt","Tax cuts, unemployment as an economic problem","Benefits for people without work (welfare)","We will cut taxes to pay for better schools.","economy: the proposal is the tax cut"
+welfare,"Health, pensions, education, social protection","Hospital funding, income support","Labor market rules without social protection (economy)","Migrant families must have access to our clinics.","welfare: the proposal concerns access to health care"
+immigration,"Entry, residence, asylum, border control, integration of migrants","Asylum rules, border patrols, citizenship for migrants","Mentions of migrants when the proposal concerns another area","Our borders are open to goods but not to people.","immigration: the claim concerns the entry of people"
+other,"Any other subject, or no policy content","Greetings, foreign policy, institutions","Sentences that fit one of the categories above","Thank you all for coming tonight.","other: no policy content"
