@@ -25,27 +25,21 @@ Work in the user's language. Preserve raw files. Use synthetic or approved de-id
 
 Work in the user's language. Preserve raw files. Use synthetic or approved de-identified inputs. Record source, release, unit, exclusions and software versions. Separate observations, assumptions and interpretations. Ask before changing the estimand, sample or identifying assumptions. Never invent sources or claim execution without logs.
 
-## When to ask and when to proceed
+## The researcher decides
 
-**Ask first.** These choices change the results. Offer two to four options with their consequences.
+The right treatment depends on the research question. Before harmonizing, show the choices below that apply to the data, with the default, the alternatives and what each one changes. Ask the researcher to choose. Never present a default as the only correct option.
 
-1. What counts as the same party over time: legal entity, organization, label or party family?
-2. After a split or merger, which party continues the earlier series, if any?
-3. Do joint list votes stay with the list or go to its members? If to members, by which rule?
-4. What happens to unresolved parties and residual categories such as "Others"?
+| Choice | Default | Alternatives | What it changes |
+|---|---|---|---|
+| Joint list votes | The list stays one unit | Divide votes among members by a stated rule | Whether each member has its own figure, and how much of it is assumed |
+| Party after a split | New ID, predecessor recorded | Combine it with the predecessor, or let it continue the earlier series | Size of the predecessor's gains and losses, number of parties |
+| Party after a merger | New ID, predecessors recorded | Combine the predecessors in earlier elections, or continue the largest one | Whether the series is comparable before and after |
+| What counts as the same party | Same organization | Legal entity, label or party family | Which changes count as renamings |
+| Unresolved parties and "Others" | Kept in the output and in the denominator | Exclude them, or group small parties | Every other party's share |
 
-**Use the default and say so.**
+If the researcher does not answer, use the defaults, mark the output as provisional and list the open choices. Record every choice, who made it and why. When a choice could change the conclusion, show the results under at least one alternative.
 
-- A joint list stays one unit. Its votes are not divided.
-- Splits and mergers get new party IDs, with the predecessor recorded.
-- Unresolved rows stay in the output and in the denominator.
-- Shares use the total in the source file. State whether that is valid votes.
-
-**Document and proceed.** Record each match with its evidence, dates, dataset release and any difference in spelling.
-
-**Always do.** Test keys, keep original names and IDs, and compare vote totals before and after every join.
-
-If nobody can answer, keep the defaults, mark the output as provisional and list the open questions.
+Some steps are not optional. Test keys, keep original names and IDs, state the denominator used for shares, record the evidence for each match, and compare vote totals before and after every join.
 
 ## Steps
 
@@ -56,7 +50,9 @@ If nobody can answer, keep the defaults, mark the output as provisional and list
 
 ## Classify the change
 
-| What happened | Relation | Treatment |
+The treatments below are the defaults. The researcher can replace them.
+
+| What happened | Relation | Default treatment |
 |---|---|---|
 | New name, same organization | `rename` | Same party ID |
 | Part of a party leaves and runs alone | `split` | New ID, record the predecessor |
@@ -77,12 +73,12 @@ A similar name is a lead, not evidence. A coalition of separate lists is not a j
 
 ## Report
 
-Return the harmonized table, the crosswalk with evidence, the unresolved rows with their vote share, and totals by election before and after the join. If votes were allocated, name the rule, label those rows as imputed and show the results without allocation too.
+Start with the choices made: option used, whether the researcher chose it or it is a default, and the alternatives. Then return the harmonized table, the crosswalk with evidence, the unresolved rows with their vote share, and totals by election before and after the join. If votes were allocated, name the rule, label those rows as imputed and show the results without allocation too.
 
 ## More detail
 
 - Read [references/reference.md](references/reference.md) for the crosswalk fields, Party Facts, and allocation rules.
-- Adapt [examples/harmonize.R](examples/harmonize.R) for a working pipeline. It covers a renaming, a split and a joint list. [examples/check.R](examples/check.R) tests it, including six inputs that must be rejected.
+- Adapt [examples/harmonize.R](examples/harmonize.R) for a working pipeline. It covers a renaming, a split and a joint list, lets the researcher change the treatment of splits and joint lists, and saves the choices with the results. [examples/check.R](examples/check.R) tests it, including seven inputs that must be rejected.
 
 The files under More detail are not part of Chat.md. Attach them separately if needed.
 

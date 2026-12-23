@@ -37,16 +37,18 @@ Restart the session. Ask Codex for $polsci-elections or invoke /polsci-elections
 
 Alternatively use a fresh Stata session in this directory and run `do examples/run.do`. The do-file clears memory. Use a clean folder to avoid stale output. The check requires both exports and absolute differences below 1e-8 percentage points. The demo assumes one vote per ballot, stable districts and complete counts. No external R or Stata packages required.
 
-The party example needs only R. The second command must end with `OK: parties example and 6 failure cases`.
+The party example needs only R. The second command must end with `OK: parties example and 7 failure cases`.
 
     Rscript --vanilla skills/polsci-parties/examples/harmonize.R
     Rscript --vanilla skills/polsci-parties/examples/check.R
 
 A joint list keeps its 210 votes as one unit. A naive join counts them twice and raises the 2022 total from 1,000 to 1,210.
 
+How to treat joint lists and splits is a research choice. The script prints the option used and its alternatives, saves them in `result-choices.csv`, and accepts `--allocate=previous_votes` and `--splits=combined`. With splits combined, the Liberal Union gains 2 points in 2022 instead of losing 11.
+
 ## Contribute
 
-Use polsci-parties as the model. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
+Use polsci-parties as the model. State every methodological default with its alternatives, and leave the decision to the researcher. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
 
 ## License and citation
 

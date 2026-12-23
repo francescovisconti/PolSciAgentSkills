@@ -18,6 +18,10 @@ imputed <- harmonize(results, crosswalk, "previous_votes")
 stopifnot(all.equal(votes(imputed, 2022, c("P3", "P4")), c(150, 60)),
           sum(imputed$status == "imputed") == 2)
 
+combined <- harmonize(results, crosswalk, splits = "combined")
+stopifnot(votes(combined, 2022, "P2") == 370, !"P5" %in% combined$unit,
+          votes(combined, 2018, "P2") == 350, all(tapply(combined$votes, combined$year, sum) == 1000))
+
 fails(harmonize(rbind(results, results[1, ]), crosswalk), "duplicate year and source_id")
 overlap <- crosswalk; overlap$valid_to[1] <- 2022
 fails(harmonize(results, overlap), "overlapping validity")
@@ -29,4 +33,6 @@ fails(harmonize(results[results$year == 2022, ], crosswalk, "previous_votes"),
       "no separate previous result")
 collision <- crosswalk; collision$party_id[collision$source_id == 5] <- "P2"
 fails(harmonize(results, collision), "several source rows for one party")
-message("OK: parties example and 6 failure cases")
+orphan <- crosswalk; orphan$predecessor[orphan$source_id == 5] <- "P9"
+fails(harmonize(results, orphan, splits = "combined"), "no single predecessor")
+message("OK: parties example and 7 failure cases")

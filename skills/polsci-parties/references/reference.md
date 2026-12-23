@@ -49,9 +49,19 @@ Points from its [codebook](https://partyfacts.herokuapp.com/documentation/codebo
 
 Party Facts gives a link between IDs. It does not decide whether a party after a split is the same party for your research question.
 
+## Splits and mergers
+
+| Treatment | Suits questions about | Main weakness |
+|---|---|---|
+| New ID for the new party | Party system change, number of parties | The earlier series shows a break |
+| Combine with predecessors or successors | Long-term support for a political area | Hides competition between the parts |
+| One party continues the earlier series | Organizations and their survival | Needs a defensible rule for who continues |
+
+For a merger, combining means summing the predecessors in earlier elections. The example script can combine a split. It does not combine mergers.
+
 ## Dividing joint list votes
 
-Divide votes only if the question needs one figure per party and the user approves the rule.
+Divide votes only if the question needs one figure per party and the researcher chooses the rule.
 
 | Rule | Assumption | Main weakness |
 |---|---|---|

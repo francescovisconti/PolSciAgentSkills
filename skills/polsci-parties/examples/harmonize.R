@@ -1,7 +1,14 @@
 # Harmonize synthetic election results with a dated party crosswalk. Base R only.
-# Usage: Rscript --vanilla harmonize.R [--allocate=previous_votes]
-# Default: a joint list stays one unit and its votes are not divided.
-# Writes result-parties.csv to the current directory.
+# Usage: Rscript --vanilla harmonize.R [--allocate=RULE] [--splits=RULE]
+# These are research choices. The first option is only a default:
+#   --allocate=none            a joint list stays one unit
+#   --allocate=previous_votes  divide its votes by the members' previous results
+#   --splits=separate          a party born from a split has its own series
+#   --splits=combined          add its votes to those of its predecessor
+# Writes result-parties.csv and result-choices.csv to the current directory.
+
+options_available <- list(allocate = c("none", "previous_votes"),
+                          splits = c("separate", "combined"))
 
 check_inputs <- function(results, crosswalk) {
   if (anyNA(results[c("year", "source_id", "votes")]) || any(results$votes < 0))
@@ -17,8 +24,9 @@ check_inputs <- function(results, crosswalk) {
     stop("crosswalk: every match needs evidence")
 }
 
-harmonize <- function(results, crosswalk, allocate = "none") {
-  if (!allocate %in% c("none", "previous_votes")) stop("unknown allocation rule: ", allocate)
+harmonize <- function(results, crosswalk, allocate = "none", splits = "separate") {
+  if (!allocate %in% options_available$allocate) stop("unknown allocation rule: ", allocate)
+  if (!splits %in% options_available$splits) stop("unknown split rule: ", splits)
   check_inputs(results, crosswalk)
 
   rows <- lapply(seq_len(nrow(results)), function(i) {
@@ -55,6 +63,20 @@ harmonize <- function(results, crosswalk, allocate = "none") {
     out <- do.call(rbind, parts)
   }
 
+  if (splits == "combined") {
+    for (i in which(out$status == "split")) {
+      m <- crosswalk[crosswalk$source_id == out$source_id[i] & crosswalk$party_id == out$unit[i] &
+                     crosswalk$valid_from <= out$year[i] & crosswalk$valid_to >= out$year[i], ]
+      j <- which(out$year == out$year[i] & out$unit == m$predecessor)
+      if (length(j) != 1) stop("splits: no single predecessor result for ", out$unit[i])
+      out$votes[j] <- out$votes[j] + out$votes[i]
+      out$name[j] <- paste(out$name[j], out$name[i], sep = " + ")
+      out$source_id[j] <- paste(out$source_id[j], out$source_id[i], sep = "+")
+      out$status[j] <- "combined"
+    }
+    out <- out[out$status != "split", ]
+  }
+
   matched <- out[!is.na(out$unit), ]
   if (anyDuplicated(matched[c("year", "unit")]))
     stop("several source rows for one party in the same year: confirm before summing")
@@ -70,20 +92,30 @@ harmonize <- function(results, crosswalk, allocate = "none") {
 if (sys.nframe() == 0) {
   here <- dirname(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1]))
   args <- commandArgs(trailingOnly = TRUE)
-  if (length(args) > 1 || (length(args) == 1 && !grepl("^--allocate=", args)))
-    stop("usage: harmonize.R [--allocate=previous_votes]")
-  rule <- if (length(args)) sub("^--allocate=", "", args) else "none"
+  keys <- sub("^--([a-z]+)=.*$", "\\1", args)
+  if (!all(grepl("^--(allocate|splits)=", args)) || anyDuplicated(keys))
+    stop("usage: harmonize.R [--allocate=none|previous_votes] [--splits=separate|combined]")
+  used <- lapply(options_available, `[`, 1)
+  used[keys] <- sub("^--[a-z]+=", "", args)
   results <- read.csv(file.path(here, "results.csv"))
   crosswalk <- read.csv(file.path(here, "crosswalk.csv"))
-  out <- harmonize(results, crosswalk, rule)
+  out <- harmonize(results, crosswalk, used$allocate, used$splits)
   naive <- merge(results, crosswalk, by = "source_id", all.x = TRUE)
   naive <- naive[is.na(naive$valid_from) |
                  (naive$valid_from <= naive$year & naive$valid_to >= naive$year), ]
-  cat("Allocation rule:", rule, "\n\n")
+  choices <- data.frame(
+    choice = names(used), used = unlist(used),
+    set_by = ifelse(names(used) %in% keys, "argument", "default"),
+    alternatives = mapply(function(all, u) paste(setdiff(all, u), collapse = "; "),
+                          options_available, used))
+  cat("Research choices: confirm or change before using the results\n")
+  print(choices, row.names = FALSE)
+  cat("\n")
   print(out)
   cat("\nVote totals by year\n")
   print(data.frame(source = tapply(results$votes, results$year, sum),
                    harmonized = tapply(out$votes, out$year, sum),
                    naive_join = tapply(naive$votes, naive$year, sum)))
   write.csv(out, "result-parties.csv", row.names = FALSE)
+  write.csv(choices, "result-choices.csv", row.names = FALSE)
 }
