@@ -1,0 +1,5 @@
+item,wave,wording,min,max,reversed,refusal,dont_know,no_answer,not_asked,comparable,note
+trust,1,How much do you trust parliament?,0,10,yes,77,88,99,66,yes,0 = complete trust in wave 1
+trust,2,How much do you trust parliament?,0,10,no,77,88,99,66,yes,0 = no trust in wave 2
+satisfaction,1,How satisfied are you with the way democracy works?,0,10,no,77,88,99,66,no,Wording changed in wave 2
+satisfaction,2,How satisfied are you with the present government?,0,10,no,77,88,99,66,no,Wording changed in wave 2
