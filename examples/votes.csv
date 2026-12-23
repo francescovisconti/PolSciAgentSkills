@@ -1,0 +1,5 @@
+district,year,registered,ballots,valid,party_a
+A,2020,100,60,55,33
+B,2020,300,240,225,90
+A,2024,120,84,80,40
+B,2024,280,196,190,76
