@@ -46,7 +46,7 @@ Some steps are not optional. Write the observable implications of every mechanis
 | Compare under control | Most similar | Alike in the controls, different in the cause |
 | Rule out necessary causes | Most different | Different in most respects, same outcome |
 
-For discovery, Seawright (2016) favors deviant cases and cases extreme on the cause, and warns against cases extreme on the outcome. Residuals depend on the model: if the model is wrong, a "typical" case can be typical of nothing.
+For discovery, Seawright (2016) favors deviant cases and cases extreme on the cause. The same study finds typical cases, most similar pairs and cases extreme on the outcome less useful than often assumed. Residuals depend on the model: if the model is wrong, a "typical" case can be typical of nothing.
 
 ## Steps
 
