@@ -8,7 +8,7 @@ Research protocols for political science. Each skill can be read independently. 
 - [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Design and review studies of reforms, close elections and conjoint experiments
 - [polsci-process-tracing](skills/polsci-process-tracing/SKILL.md) — Evaluate competing mechanisms in a political case study
 - [polsci-political-text](skills/polsci-political-text/SKILL.md) — Code political texts, with or without a language model, and validate the labels
-- [polsci-replication](skills/polsci-replication/SKILL.md) — Reconcile R and Stata estimates
+- [polsci-replication](skills/polsci-replication/SKILL.md) — Reproduce results, reconcile R and Stata, and prepare replication packages
 
 ## Acknowledgments
 
@@ -76,6 +76,13 @@ The political text example needs only R and calls no language model: its labels 
     Rscript --vanilla skills/polsci-political-text/examples/check.R
 
 The model labels put the gap between two parties at 11.2 points. The true gap is 4.6. Corrected with a sample coded by people, the estimate is 2.5 with a standard error of 3.0.
+
+The replication example estimates one model in R and in Stata and finds the first level at which two results differ. The third command must report no difference, and the last must end with `OK: replication example and 4 failure cases`.
+
+    Rscript --vanilla skills/polsci-replication/examples/model.R
+    stata-se -b do skills/polsci-replication/examples/model.do skills/polsci-replication/examples
+    Rscript --vanilla skills/polsci-replication/examples/reconcile.R r stata
+    Rscript --vanilla skills/polsci-replication/examples/check.R
 
 ## Contribute
 
