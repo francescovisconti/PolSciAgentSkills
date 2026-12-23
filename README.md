@@ -6,7 +6,7 @@ Research protocols for political science. Each skill can be read independently. 
 - [polsci-survey](skills/polsci-survey/SKILL.md) — Compare political attitudes across survey waves
 - [polsci-parties](skills/polsci-parties/SKILL.md) — Harmonize parties and coalitions across datasets
 - [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Design and review studies of reforms, close elections and conjoint experiments
-- [polsci-process-tracing](skills/polsci-process-tracing/SKILL.md) — Evaluate competing mechanisms in a political case study
+- [polsci-process-tracing](skills/polsci-process-tracing/SKILL.md) — Choose cases and evaluate competing mechanisms within them
 - [polsci-political-text](skills/polsci-political-text/SKILL.md) — Code political texts, with or without a language model, and validate the labels
 - [polsci-replication](skills/polsci-replication/SKILL.md) — Reconcile R and Stata estimates
 
@@ -69,6 +69,15 @@ The causal design examples need only R. The last command must end with `OK: caus
     Rscript --vanilla skills/polsci-causal-design/examples/check.R
 
 They cover a reform adopted in different years, narrowly won seats and a candidate-choice experiment. In the staggered example the true average effect is 2.11 points. The group-time estimate is 1.88 and two-way fixed effects give 1.50. Each script accepts other research choices, listed at the top of the file.
+
+The process tracing examples choose cases after a regression, in R and in Stata, and weigh evidence between two mechanisms, in R. The last R command must end with `OK: process-tracing examples and 7 failure cases`, and the do-file prints `OK: Stata matches the expected values`.
+
+    Rscript --vanilla skills/polsci-process-tracing/examples/select-cases.R
+    Rscript --vanilla skills/polsci-process-tracing/examples/weigh-evidence.R
+    Rscript --vanilla skills/polsci-process-tracing/examples/check.R
+    stata-se -b do skills/polsci-process-tracing/examples/select-cases.do skills/polsci-process-tracing/examples
+
+The four regions that the regression predicts worst all had a plant closure, which the model leaves out.
 
 The political text example needs only R and calls no language model: its labels are synthetic. The second command must end with `OK: political-text example and 7 failure cases`.
 
