@@ -25,7 +25,7 @@ In `examples/meetings.csv` the true average effect of attending a meeting is 4.9
 
 - **Natural experiments:** Dunning (2012) distinguishes comparison with a control group, random assignment and manipulation by the researcher. The further the assignment is from a lottery, the more it has to be argued.
 - **Assignment and treatment:** analyze units as they were assigned. If some do not take the treatment, the effect of assignment (ITT) remains valid but answers another question.
-- **Randomization inference:** repeat the draw as it was actually made, with the same blocks and clusters. The p-value refers to the hypothesis of no effect on any unit. It depends on the random draws, so report their number and do not expect the same digits from two programs.
+- **Randomization inference:** repeat the draw as it was actually made, with the same blocks and clusters. The p-value refers to the hypothesis of no effect on any unit. It depends on the random draws, so report their number and do not expect the same digits from two programs. In the example below it settles near 0.004 with many draws, while the 2,000 draws of the do-file give 0.009.
 - **IV estimate:** the reduced form divided by the first stage.
 
 | Assumption | Meaning | Evidence |
