@@ -192,7 +192,7 @@ Start with the choices made: option used, whether the researcher chose it or it 
 ## More detail
 
 - Read [references/reference.md](references/reference.md) for the crosswalk fields, Party Facts, and allocation rules.
-- Adapt [examples/harmonize.R](examples/harmonize.R) for a working pipeline. It covers a renaming, a split and a joint list, lets the researcher change the treatment of splits and joint lists, and saves the choices with the results. [examples/check.R](examples/check.R) tests it, including seven inputs that must be rejected.
+- Adapt [examples/harmonize.R](examples/harmonize.R) or, in Stata, [examples/harmonize.do](examples/harmonize.do) for a working pipeline. It covers a renaming, a split and a joint list, lets the researcher change the treatment of splits and joint lists, and saves the choices with the results. [examples/check.R](examples/check.R) tests it, including seven inputs that must be rejected.
 
 The files under More detail are not part of Chat.md. Attach them separately if needed.
 
@@ -378,7 +378,7 @@ Start with the choices made: option used, whether the researcher chose it or it 
 ## More detail
 
 - Read [references/reference.md](references/reference.md) for the codebook format, a prompt template, agreement and error measures, the correction method, and sources.
-- Adapt [examples/validate.R](examples/validate.R) to check labels and correct a comparison between parties. Its choices can be changed and are saved with the results. [examples/codebook.csv](examples/codebook.csv) shows a codebook with borderline examples. [examples/check.R](examples/check.R) tests the script, including seven inputs that must be rejected.
+- Adapt [examples/validate.R](examples/validate.R) or, in Stata, [examples/validate.do](examples/validate.do) to check labels and correct a comparison between parties. Its choices can be changed and are saved with the results. [examples/codebook.csv](examples/codebook.csv) shows a codebook with borderline examples. [examples/check.R](examples/check.R) tests the script, including seven inputs that must be rejected.
 
 The files under More detail are not part of Chat.md. Attach them separately if needed.
 
