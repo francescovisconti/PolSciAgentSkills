@@ -1,6 +1,7 @@
 ---
 name: polsci-process-tracing
-description: Evaluate competing mechanisms in a political case study. Use for process tracing tasks in political science.
+description: Test rival causal mechanisms within a political case study. Use when the user asks about process tracing, hoop or smoking-gun tests, within-case evidence, archival or interview sources, event timelines, rival explanations, or how strongly the evidence supports a mechanism.
+license: CC-BY-4.0
 ---
 # Evaluate competing mechanisms in a political case study
 

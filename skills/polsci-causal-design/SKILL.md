@@ -1,6 +1,7 @@
 ---
 name: polsci-causal-design
-description: Review a political reform or staggered policy evaluation. Use for causal design tasks in political science.
+description: Review the research design for the causal effect of a political reform or policy. Use when the user asks about difference-in-differences, staggered adoption, event studies, parallel trends, control groups, anticipation, spillovers, clustered standard errors, or whether a causal claim is justified.
+license: CC-BY-4.0
 ---
 # Review a political reform or staggered policy evaluation
 
