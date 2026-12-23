@@ -6,7 +6,7 @@
 * Usage:    do experiment.do "folder with the csv files" [quantity] [inference] [adjust]
 *           These are research choices. The first option is only a default:
 *             quantity    itt | late (needs the exclusion restriction)
-*             inference   cluster | randomization (1000 draws, fixed seed)
+*             inference   cluster | randomization (2000 draws, fixed seed)
 *             adjust      none | previous (turnout at the last election)
 * Output:   result-experiment-stata.csv in the current directory
 * ------------------------------------------------------------
@@ -93,7 +93,7 @@ if "`inference'" == "randomization" {
     generate int order = .
     generate byte z = .
     local extreme 0
-    forvalues i = 1/1000 {
+    forvalues i = 1/2000 {
         quietly {
             bysort precinct (voter): replace u = runiform() if _n == 1
             by precinct: replace u = u[1]
@@ -103,10 +103,15 @@ if "`inference'" == "randomization" {
         }
         if abs(_b[z]) >= abs(b_itt) - 1e-12 local ++extreme
     }
-    scalar p_value = (1 + `extreme') / 1001
+    scalar p_value = (1 + `extreme') / 2001
 }
 display as text _newline "Effect on turnout, `quantity': " as result %6.4f b_`quantity' ///
     as text " (SE " as result %6.4f se_`quantity' as text ", `inference' p = " as result %6.4f p_value as text ")"
+
+if "`inference'" == "randomization" {
+    * Another seed gives a slightly different p-value. More draws reduce the difference
+    display as text "Simulation error of the p-value: " as result %6.4f sqrt(p_value * (1 - p_value) / 2000)
+}
 
 * 9. With the default controls, compare with the values from experiment.R
 if "`adjust'" == "none" {

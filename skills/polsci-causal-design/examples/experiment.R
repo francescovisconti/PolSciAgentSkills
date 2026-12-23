@@ -70,7 +70,7 @@ anderson_rubin <- function(d, adjust, level = 0.95) {
 
 # Randomization p-value under the sharp null that canvassing changes no vote.
 # The test is the same for the ITT and the LATE.
-randomization <- function(d, adjust, draws = 2000, seed = 1) {
+randomization <- function(d, adjust, draws = 10000, seed = 1) {
   set.seed(seed)
   # Residualize once, then each draw needs only sums by precinct.
   X <- design(d, adjust)
@@ -122,6 +122,9 @@ if (sys.nframe() == 0) {
               100 * out$contact[["0"]]))
   cat("\nEffect on turnout, as a proportion\n")
   print(out$effect, digits = 3, row.names = FALSE)
+  if (used$inference == "randomization")
+    cat(sprintf("Simulation error of the p-value: %.4f. Another seed gives a slightly different p\n",
+                sqrt(out$effect$p * (1 - out$effect$p) / 10000)))
   cat("\nFrom the raw comparison to the instrumental variable\n")
   print(out$steps, digits = 3, row.names = FALSE, right = FALSE)
   cat(sprintf("\nFirst-stage F, clustered: %.0f\nAnderson-Rubin 95%% interval for the LATE: %.3f to %.3f\n",
