@@ -56,7 +56,10 @@ estat mindices
 * 3. Invariance across countries. Always write ginvariant(): by default sem already
 *    sets loadings and intercepts equal across groups
 local model ``factors''
-sem `model', group(group) ginvariant(none)
+* With free intercepts the factor means are not identified: fix them at zero in both groups
+local zero means(1: Rep@0 Enf@0) means(2: Rep@0 Enf@0)
+if "`factors'" == "one" local zero means(1: Trust@0) means(2: Trust@0)
+sem `model', group(group) ginvariant(none) `zero'
 estat gof, stats(all)
 estimates store configural
 scalar chi2_1 = e(chi2_ms)
@@ -64,7 +67,7 @@ scalar df_1 = e(df_ms)
 scalar cfi_1 = r(cfi)
 scalar rmsea_1 = r(rmsea)
 
-sem `model', group(group) ginvariant(mcoef)
+sem `model', group(group) ginvariant(mcoef) `zero'
 estat gof, stats(all)
 estimates store metric
 scalar chi2_2 = e(chi2_ms)

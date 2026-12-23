@@ -78,7 +78,7 @@ estat gof, stats(all)
 estat ginvariant
 ```
 
-Always write `ginvariant()` in Stata. Without it, `sem` already sets loadings and intercepts equal across groups. The example `measure.R` gives the same chi-square, degrees of freedom, CFI and latent means as lavaan 0.6-17.
+Always write `ginvariant()` in Stata. Without it, `sem` already sets loadings and intercepts equal across groups. When intercepts are free, fix the factor means at zero in every group, as `measure.do` does. Otherwise the model is not identified and may not converge. The example `measure.R` gives the same chi-square, degrees of freedom, CFI and latent means as lavaan 0.6-17.
 
 In `examples/institutions.csv` alpha for the six items is 0.81, yet one factor fits badly (CFI 0.77, RMSEA 0.24) and two fit well (CFI 0.999, RMSEA 0.02). Loadings are equal across countries and intercepts are not. In country Y people rate the police higher for reasons unrelated to trust. The average of the items puts country Y 0.64 points above country X on enforcement institutions. When the intercept of the police item may differ, the gap is 0.30, which is the value used to create the data.
 
