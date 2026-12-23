@@ -28,7 +28,7 @@ if !inlist("`factors'", "two", "one") | !inlist("`rule'", "cfi", "lrtest") | ///
 }
 display as text "Research choices: factors=`factors' rule=`rule' free=`free'"
 
-import delimited using "`here'/institutions.csv", clear varnames(1)
+import delimited using "`here'/institutions.csv", clear varnames(1) asdouble
 isid id
 foreach v of local items {
     assert inrange(`v', 0, 10)

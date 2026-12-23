@@ -24,7 +24,7 @@ display as text "Research choices: groups=`groups' adjust=`adjust'"
 local x
 if "`adjust'" == "age" local x c.age
 
-import delimited using "`here'/list.csv", clear varnames(1)
+import delimited using "`here'/list.csv", clear varnames(1) asdouble
 isid id
 assert inlist(long_list, 0, 1) & inlist(direct, 0, 1)
 assert inrange(items, 0, 4 + long_list) & items == int(items)

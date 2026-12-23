@@ -26,7 +26,7 @@ if "`outcome'" == "mean" & "`dontknow'" == "denominator" {
 display as text "Research choices: outcome=`outcome' dontknow=`dontknow'"
 
 * 1. Codebook: one row for each item and wave
-import delimited using "`here'/codebook.csv", clear varnames(1)
+import delimited using "`here'/codebook.csv", clear varnames(1) asdouble
 isid item wave
 levelsof item, local(items) clean
 bysort item: egen byte all_comparable = min(comparable == "yes")
@@ -35,7 +35,7 @@ tempfile codebook
 save `codebook'
 
 * 2. Survey and design. PSU and stratum codes repeat across countries and waves
-import delimited using "`here'/survey.csv", clear varnames(1)
+import delimited using "`here'/survey.csv", clear varnames(1) asdouble
 isid country wave id
 assert pspwght > 0 & !missing(pspwght, stratum, psu)
 egen long strata = group(country wave stratum)
@@ -90,7 +90,7 @@ postclose `out'
 use `results', clear
 bysort item country (wave): generate double change = estimate[_N] - estimate[1] if comparable & _n == _N
 by item country: generate double se_change = sqrt(se[_N]^2 + se[1]^2) if comparable & _n == _N
-list, noobs sepby(item)
+list item country wave n_used estimate se change se_change, noobs sepby(item) abbreviate(12)
 
 * 6. With the default choices, compare with the values from compare.R
 if "`outcome'" == "share" & "`dontknow'" == "exclude" {

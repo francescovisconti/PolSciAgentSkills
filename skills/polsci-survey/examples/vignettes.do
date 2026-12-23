@@ -24,7 +24,7 @@ if !inlist("`above'", "low", "high") | !inlist("`order'", "exclude", "bounds") {
 }
 display as text "Research choices: above=`above' order=`order'"
 
-import delimited using "`here'/vignettes.csv", clear varnames(1)
+import delimited using "`here'/vignettes.csv", clear varnames(1) asdouble
 isid id
 foreach v of varlist self low high {
     assert inlist(`v', 1, 2, 3, 4, 5)
