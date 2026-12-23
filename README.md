@@ -5,7 +5,7 @@ Research protocols for political science. Each skill can be read independently. 
 - [polsci-elections](skills/polsci-elections/SKILL.md) — Audit turnout and party vote shares across elections
 - [polsci-survey](skills/polsci-survey/SKILL.md) — Compare political attitudes across survey waves
 - [polsci-parties](skills/polsci-parties/SKILL.md) — Harmonize parties and coalitions across datasets
-- [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Review a political reform or staggered policy evaluation
+- [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Design and review studies of reforms, close elections and conjoint experiments
 - [polsci-process-tracing](skills/polsci-process-tracing/SKILL.md) — Evaluate competing mechanisms in a political case study
 - [polsci-political-text](skills/polsci-political-text/SKILL.md) — Validate coding of speeches or manifestos
 - [polsci-replication](skills/polsci-replication/SKILL.md) — Reconcile R and Stata estimates
@@ -53,9 +53,18 @@ The survey example also needs only R. The second command must end with `OK: surv
 
 It compares trust in parliament across two waves. In wave 1 the scale is reversed, and "don't know" is coded 88. In country Y the raw codes show the share scoring 6 to 10 rising from 27% to 67%. After recoding and weighting it falls from 72% to 50%, with a standard error of 13.6 points for the change. The script accepts `--outcome=mean`, `--dontknow=denominator` and `--pool=countries_equal` or `--pool=population`, and saves the options used.
 
+The causal design examples need only R. The last command must end with `OK: causal-design examples and 11 failure cases`.
+
+    Rscript --vanilla skills/polsci-causal-design/examples/staggered.R
+    Rscript --vanilla skills/polsci-causal-design/examples/close-elections.R
+    Rscript --vanilla skills/polsci-causal-design/examples/conjoint.R
+    Rscript --vanilla skills/polsci-causal-design/examples/check.R
+
+They cover a reform adopted in different years, narrowly won seats and a candidate-choice experiment. In the staggered example the true average effect is 2.11 points. The group-time estimate is 1.88 and two-way fixed effects give 1.50. Each script accepts other research choices, listed at the top of the file.
+
 ## Contribute
 
-Use polsci-parties and polsci-survey as models. State every methodological default with its alternatives, and leave the decision to the researcher. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
+Use polsci-parties, polsci-survey and polsci-causal-design as models. State every methodological default with its alternatives, and leave the decision to the researcher. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
 
 ## License and citation
 

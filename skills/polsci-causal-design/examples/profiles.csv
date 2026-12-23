@@ -1,0 +1,9 @@
+attribute,level,design,target,target_source
+gender,man,0.5,0.65,synthetic
+gender,woman,0.5,0.35,synthetic
+experience,none,0.333333333333,0.30,synthetic
+experience,local,0.333333333333,0.50,synthetic
+experience,national,0.333333333333,0.20,synthetic
+position,lower taxes,0.333333333333,0.60,synthetic
+position,no change,0.333333333333,0.30,synthetic
+position,more services,0.333333333333,0.10,synthetic
