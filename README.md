@@ -1,6 +1,6 @@
 # PolSciAgentSkills · 0.1.0
 
-Research protocols for political science. Each skill can be read independently. The executable example uses synthetic election returns.
+Research protocols for political science. Each skill can be read independently. The executable examples use synthetic data.
 
 - [polsci-elections](skills/polsci-elections/SKILL.md) — Audit turnout and party vote shares across elections
 - [polsci-survey](skills/polsci-survey/SKILL.md) — Compare political attitudes across survey waves
@@ -23,11 +23,11 @@ The political science protocols and synthetic election example were written for 
 
 In ChatGPT or Claude attach Chat.md and examples/votes.csv to a dedicated project or conversation. Ask “Apply polsci-elections. Show national turnout and the unweighted district mean for 2020. Explain why they differ.” Expect 75% versus 70%. Use polsci-replication for an independent review.
 
-For Codex and Claude Code run from this directory on macOS or Linux. Supply another project path as the argument to install there.
+For Codex and Claude Code on macOS or Linux, run the installer from any directory and give the project to install into. Without an argument it uses the current directory.
 
-    sh install.sh .
+    sh path/to/PolSciAgentSkills/install.sh path/to/project
 
-Restart the session. Ask Codex for $polsci-elections or invoke /polsci-elections in Claude Code. The installer skips existing skills. For updates compare copies manually.
+Restart the session. Ask Codex for $polsci-elections or invoke /polsci-elections in Claude Code. The installer copies each skill with its references and examples, and skips existing skills. For updates compare copies manually.
 
 ## Reproduce from the repository root
 
@@ -37,6 +37,17 @@ Restart the session. Ask Codex for $polsci-elections or invoke /polsci-elections
 
 Alternatively use a fresh Stata session in this directory and run `do examples/run.do`. The do-file clears memory. Use a clean folder to avoid stale output. The check requires both exports and absolute differences below 1e-8 percentage points. The demo assumes one vote per ballot, stable districts and complete counts. No external R or Stata packages required.
 
+The party example needs only R. The second command must end with `OK: parties example and 6 failure cases`.
+
+    Rscript --vanilla skills/polsci-parties/examples/harmonize.R
+    Rscript --vanilla skills/polsci-parties/examples/check.R
+
+A joint list keeps its 210 votes as one unit. A naive join counts them twice and raises the 2022 total from 1,000 to 1,210.
+
 ## Contribute
 
-Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
+Use polsci-parties as the model. Propose a focused SKILL.md with a synthetic example, expected output and failure case. For example, duplicate a district-year in a disposable copy. Both scripts should stop. Never commit research microdata.
+
+## License and citation
+
+Scripts and synthetic data are under the [MIT License](LICENSE). Texts, including the skills, are under [CC BY 4.0](LICENSE-CONTENT.md). To cite the project use [CITATION.cff](CITATION.cff).

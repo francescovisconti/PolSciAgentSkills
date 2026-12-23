@@ -1,6 +1,7 @@
 ---
 name: polsci-elections
-description: Audit turnout and party vote shares across elections. Use for elections tasks in political science.
+description: Audit election results and compute turnout and party vote shares from district, municipal or polling-station counts. Use when the user works with electoral returns, turnout, valid or blank ballots, vote shares, swings between elections, boundary changes, or a national rate that does not match the district average.
+license: CC-BY-4.0
 ---
 # Audit turnout and party vote shares across elections
 

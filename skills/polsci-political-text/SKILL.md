@@ -1,6 +1,7 @@
 ---
 name: polsci-political-text
-description: Validate coding of speeches or manifestos. Use for political text tasks in political science.
+description: Design and validate the coding of political texts such as speeches, manifestos, debates and press releases. Use when the user builds a codebook, annotates issues or positions, checks intercoder agreement, or evaluates a text classifier across languages or periods.
+license: CC-BY-4.0
 ---
 # Validate coding of speeches or manifestos
 

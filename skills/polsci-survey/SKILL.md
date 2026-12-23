@@ -1,6 +1,7 @@
 ---
 name: polsci-survey
-description: Compare political attitudes across survey waves. Use for survey tasks in political science.
+description: Compare political attitudes across survey waves or countries. Use when the user works with ESS, Eurobarometer, EVS, WVS, ITANES or other opinion surveys and asks about question wording, recoding, missing answers, survey weights, strata and PSUs, trends, or whether items are comparable.
+license: CC-BY-4.0
 ---
 # Compare political attitudes across survey waves
 

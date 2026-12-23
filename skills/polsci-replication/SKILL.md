@@ -1,6 +1,7 @@
 ---
 name: polsci-replication
-description: Reconcile R and Stata estimates. Use for replication tasks in political science.
+description: Find out why R and Stata give different estimates for the same model. Use when the user replicates a paper, translates code between R and Stata, or sees mismatched N, coefficients, standard errors, fixed effects, weights, missing-value handling or reference categories.
+license: CC-BY-4.0
 ---
 # Reconcile R and Stata estimates
 

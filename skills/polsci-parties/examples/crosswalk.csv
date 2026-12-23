@@ -1,0 +1,9 @@
+source_id,party_id,relation,predecessor,valid_from,valid_to,evidence
+1,P1,same,,2018,2018,synthetic
+1,P1,rename,,2022,2022,synthetic
+2,P2,same,,2018,2022,synthetic
+3,P3,same,,2018,2018,synthetic
+4,P4,same,,2018,2018,synthetic
+5,P5,split,P2,2022,2022,synthetic
+6,P3,joint_list,,2022,2022,synthetic
+6,P4,joint_list,,2022,2022,synthetic
