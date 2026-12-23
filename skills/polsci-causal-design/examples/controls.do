@@ -29,7 +29,7 @@ if "`estimator'" == "regression" ///
     display as text "One regression slope is a weighted average of effects, not the `estimand' in general"
 
 * 1. Take the controls from the roles declared by the researcher
-import delimited using "`here'/roles.csv", clear varnames(1)
+import delimited using "`here'/roles.csv", clear varnames(1) asdouble
 isid variable
 assert inlist(role, "confounder", "predictor", "instrument", "mediator", "collider")
 assert !missing(reason)
@@ -39,7 +39,7 @@ levelsof variable if role == "predictor", local(predictors) clean
 local used `confounders'
 if "`controls'" == "and_predictors" local used `confounders' `predictors'
 
-import delimited using "`here'/meetings.csv", clear varnames(1)
+import delimited using "`here'/meetings.csv", clear varnames(1) asdouble
 isid id
 assert inlist(attended, 0, 1)
 foreach v of varlist _all {

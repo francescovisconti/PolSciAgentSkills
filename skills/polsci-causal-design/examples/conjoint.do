@@ -30,7 +30,7 @@ if "`quantity'" == "effects" & "`subgroups'" == "group" {
 display as text "Research choices: quantity=`quantity' profiles=`profiles' subgroups=`subgroups'"
 
 * 1. Levels in the order of profiles.csv, with target share / design share
-import delimited using "`here'/profiles.csv", clear varnames(1)
+import delimited using "`here'/profiles.csv", clear varnames(1) asdouble
 generate int row = _n
 bysort attribute (row): generate byte code = _n
 generate double ratio = target / design
@@ -51,7 +51,7 @@ foreach a of local attributes {
 }
 
 * 2. One choice in each pair, and levels as frequent as the design says
-import delimited using "`here'/conjoint.csv", clear varnames(1)
+import delimited using "`here'/conjoint.csv", clear varnames(1) asdouble
 isid respondent task profile
 bysort respondent task: assert _N == 2
 bysort respondent task: egen byte chosen_once = total(chosen)

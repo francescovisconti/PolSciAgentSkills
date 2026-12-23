@@ -27,7 +27,7 @@ if !inlist("`control'", "never", "not_yet") | ///
 display as text "Research choices: control=`control' anticipation=`anticipation' summary=`summary'"
 
 * 1. Balanced panel, one adoption year for each region
-import delimited using "`here'/reform.csv", clear varnames(1)
+import delimited using "`here'/reform.csv", clear varnames(1) asdouble
 destring adopted, replace force
 xtset region year
 assert !missing(turnout)

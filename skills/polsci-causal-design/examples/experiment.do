@@ -27,7 +27,7 @@ if !inlist("`quantity'", "itt", "late") | ///
 display as text "Research choices: quantity=`quantity' inference=`inference' adjust=`adjust'"
 
 * 1. Data and design. Assignment was drawn by town, for whole precincts
-import delimited using "`here'/canvass.csv", clear varnames(1)
+import delimited using "`here'/canvass.csv", clear varnames(1) asdouble
 isid voter
 foreach v of varlist assigned contacted voted_before voted {
     assert inlist(`v', 0, 1)

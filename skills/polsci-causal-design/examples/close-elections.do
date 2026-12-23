@@ -24,7 +24,7 @@ if !inlist("`bandwidth'", "5", "10", "20") | !inlist("`fit'", "linear", "quadrat
 display as text "Research choices: bandwidth=`bandwidth' fit=`fit'"
 
 * 1. One row per contest, no ties, and votes alone decide the seat
-import delimited using "`here'/close.csv", clear varnames(1)
+import delimited using "`here'/close.csv", clear varnames(1) asdouble
 isid district election
 assert !missing(votes_a, votes_b, seat_a, previous_share, next_share)
 assert votes_a != votes_b
