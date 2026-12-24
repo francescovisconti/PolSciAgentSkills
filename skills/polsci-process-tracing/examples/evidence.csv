@@ -1,0 +1,7 @@
+id,date,observation,source,origin,p_first_low,p_first_high,p_rival_low,p_rival_high,why
+E1,2014-03-02,"Party leaders discuss the closure of the plant before the campaign",Party minutes,minutes,0.80,0.95,0.40,0.60,"Expected if the closure drove the campaign. Also plausible if leaders only followed the news"
+E2,2014-03-20,"First leaflets are about the plant, not about immigration",Municipal archive,leaflets,0.70,0.90,0.05,0.20,"Hard to explain if immigration drove the campaign"
+E3,2014-04-11,"A local organizer recalls that workers asked the party to intervene",Interview 4,organizer,0.60,0.80,0.20,0.40,"Memory after ten years. The organizer has a stake in this account"
+E4,2014-04-15,"The local newspaper reports the same request",Newspaper,organizer,0.60,0.80,0.20,0.40,"The article quotes the organizer of E3, so it is not a second witness"
+E5,2014-05-25,"Gains are largest in the districts where workers lived",Results by polling station,returns,0.85,0.95,0.30,0.50,"Necessary if workers moved. Possible under the rival if they also lived near new arrivals"
+E6,2014-06-30,"No record of meetings between the party and the union",Union archive,union,0.20,0.40,0.50,0.70,"The archive has a gap in 2014, so missing evidence is weak evidence"
