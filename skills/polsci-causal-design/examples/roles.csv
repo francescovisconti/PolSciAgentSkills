@@ -1,0 +1,7 @@
+variable,role,measured,reason
+interest,confounder,before,Interested people attend more and trust more
+age,confounder,before,Older people attend more and trust more
+services,predictor,before,Quality of services changes trust but not attendance
+distance,instrument,before,Distance from the hall changes attendance only
+knowledge,mediator,after,Attending teaches how the council works
+newsletter,collider,after,Attendance and trust both lead people to subscribe

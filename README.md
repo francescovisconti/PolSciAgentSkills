@@ -5,7 +5,7 @@ Research protocols for political science. Each skill can be read independently. 
 - [polsci-elections](skills/polsci-elections/SKILL.md) — Audit turnout and party vote shares across elections
 - [polsci-survey](skills/polsci-survey/SKILL.md) — Compare political attitudes across survey waves
 - [polsci-parties](skills/polsci-parties/SKILL.md) — Harmonize parties and coalitions across datasets
-- [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Design and review studies of reforms, close elections and conjoint experiments
+- [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Choose controls and review studies of reforms, close elections, experiments and instrumental variables
 - [polsci-process-tracing](skills/polsci-process-tracing/SKILL.md) — Evaluate competing mechanisms in a political case study
 - [polsci-political-text](skills/polsci-political-text/SKILL.md) — Code political texts, with or without a language model, and validate the labels
 - [polsci-replication](skills/polsci-replication/SKILL.md) — Reconcile R and Stata estimates
@@ -61,14 +61,17 @@ The survey example also needs only R. The second command must end with `OK: surv
 
 It compares trust in parliament across two waves. In wave 1 the scale is reversed, and "don't know" is coded 88. In country Y the raw codes show the share scoring 6 to 10 rising from 27% to 67%. After recoding and weighting it falls from 72% to 50%, with a standard error of 13.6 points for the change. The script accepts `--outcome=mean`, `--dontknow=denominator` and `--pool=countries_equal` or `--pool=population`, and saves the options used.
 
-The causal design examples need only R. The last command must end with `OK: causal-design examples and 11 failure cases`.
+The causal design examples exist in R and in Stata. The last R command must end with `OK: causal-design examples and 19 failure cases`, and each do-file prints `OK: Stata matches the expected values`.
 
+    Rscript --vanilla skills/polsci-causal-design/examples/controls.R
+    Rscript --vanilla skills/polsci-causal-design/examples/experiment.R
     Rscript --vanilla skills/polsci-causal-design/examples/staggered.R
     Rscript --vanilla skills/polsci-causal-design/examples/close-elections.R
     Rscript --vanilla skills/polsci-causal-design/examples/conjoint.R
     Rscript --vanilla skills/polsci-causal-design/examples/check.R
+    stata-se -b do skills/polsci-causal-design/examples/controls.do skills/polsci-causal-design/examples
 
-They cover a reform adopted in different years, narrowly won seats and a candidate-choice experiment. In the staggered example the true average effect is 2.11 points. The group-time estimate is 1.88 and two-way fixed effects give 1.50. Each script accepts other research choices, listed at the top of the file.
+The Stata versions of the other four files run in the same way. The examples cover the choice of control variables, a canvassing experiment analyzed with an instrumental variable, a reform adopted in different years, narrowly won seats and a candidate-choice experiment. In the first, the coefficient falls from 5.2 to 3.1 when a variable affected by both treatment and outcome is added as a control. In the staggered example the true average effect is 2.11 points. The group-time estimate is 1.88 and two-way fixed effects give 1.50. Each script accepts other research choices, listed at the top of the file.
 
 The political text example needs only R and calls no language model: its labels are synthetic. The second command must end with `OK: political-text example and 7 failure cases`.
 
