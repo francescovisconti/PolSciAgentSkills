@@ -73,4 +73,4 @@ Start with the choices made: option used, whether the researcher chose it or it 
 ## More detail
 
 - Read [references/reference.md](references/reference.md) for the codebook format, a prompt template, agreement and error measures, the correction method, and sources.
-- Adapt [examples/validate.R](examples/validate.R) to check labels and correct a comparison between parties. Its choices can be changed and are saved with the results. [examples/codebook.csv](examples/codebook.csv) shows a codebook with borderline examples. [examples/check.R](examples/check.R) tests the script, including seven inputs that must be rejected.
+- Adapt [examples/validate.R](examples/validate.R) or, in Stata, [examples/validate.do](examples/validate.do) to check labels and correct a comparison between parties. Its choices can be changed and are saved with the results. [examples/codebook.csv](examples/codebook.csv) shows a codebook with borderline examples. [examples/check.R](examples/check.R) tests the script, including seven inputs that must be rejected.

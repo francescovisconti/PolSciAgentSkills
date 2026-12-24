@@ -72,7 +72,7 @@ Start with the choices made: option used, whether the researcher chose it or it 
 The files under More detail are not part of Chat.md. Attach them separately if needed.
 
 ## polsci-survey
-# Compare political attitudes across survey waves
+# Measure and compare political attitudes
 
 Work in the user's language. Preserve raw files. Use synthetic or approved de-identified inputs. Record source, release, unit, exclusions and software versions. Separate observations, assumptions and interpretations. Ask before changing the estimand, sample or identifying assumptions. Never invent sources or claim execution without logs.
 
@@ -89,16 +89,46 @@ The right treatment depends on the research question. Before comparing, show the
 | Weights | The weight recommended by the data producer | Design weight only, or no weight | Which population the result describes |
 | Scales built from several items | Report items separately | Build an index and test measurement invariance | Whether countries can be compared on the concept |
 
+**Scales and factor models**
+
+| Choice | Default | Alternatives | What it changes |
+|---|---|---|---|
+| Number of factors | The structure that theory predicts, stated before looking at fit | A rival structure, shown beside it | What the score means |
+| Rule for invariance | CFI falls by no more than 0.01 | Likelihood-ratio test, which rejects small differences in large samples | Whether means are compared |
+| Items that may differ across groups | None | Named items, each with a substantive reason | The estimated difference in means |
+| Treatment of answers with few categories | Continuous, from about five categories | Ordinal model | Loadings and fit |
+
+**Different use of the scale and sensitive questions**
+
+| Choice | Default | Alternatives | What it changes |
+|---|---|---|---|
+| Vignettes rated equal or reversed | Leave out and report how many | Bounds that include them | Sample and precision |
+| Sensitive question | List estimate beside the direct question | Direct question only | Precision against possible misreporting |
+| Groups in a list experiment | None, unless planned | Groups defined before the lists, with a test of the difference | Number of comparisons, precision |
+
 If the researcher does not answer, use the defaults, mark the output as provisional and list the open choices. Record every choice, who made it and why. When a choice could change the conclusion, show the results under at least one alternative.
 
 Some steps are not optional. Read the codebook of every wave, keep the original values, count each type of missing answer, state the weight used, and compare weighted and unweighted results on the same records.
+
+## From the concept to the score
+
+Validity concerns systematic error and reliability concerns random error. A score can be reliable and still measure something else. Move through four levels and write each one down (Adcock and Collier 2001):
+
+1. **Background concept:** the meanings that the term has in the debate.
+2. **Systematized concept:** the definition used in this study.
+3. **Indicators:** the exact items, and why they reflect it.
+4. **Scores:** the answers of each respondent, and how they are combined.
+
+Ask whether the concept causes the answers. If it does, as with trust, a factor model fits the idea. If the items define the concept, as in a checklist of activities, factor analysis and alpha do not apply. Dropping an item to improve fit can change the concept. Say so and check on other data.
 
 ## Steps
 
 1. Map exact wording, universe, scale direction and nonresponse codes by wave.
 2. Separate refusals from skips. Document strata, PSUs and weight type from the codebook. Stop design-based inference if these are unknown.
 3. Define whether countries or respondents carry equal influence. Compare weighted and raw estimates on identical records.
-4. Report valid N, missingness, design-based uncertainty where available and a comparability verdict per item.
+4. If several items form a scale, compare the theoretical structure with a rival one, then test configural, metric and scalar invariance in that order. Stop at the first level that fails.
+5. If groups may use the scale differently, look for anchoring vignettes. If people may hide their answer, consider a list experiment, and check its assumptions.
+6. Report valid N, missingness, design-based uncertainty where available and a comparability verdict per item.
 
 ## Judge comparability
 
@@ -114,8 +144,22 @@ These verdicts are a starting point. The researcher makes the final call for eac
 | Interview mode, such as face to face or web | Comparable with a caution. A change can come from the mode |
 | The codebook does not say | Unresolved |
 
+## What each level of invariance allows
+
+| Holds | You can compare |
+|---|---|
+| Structure (configural) | Nothing numeric yet |
+| Also loadings (metric) | Relationships with other variables |
+| Also intercepts (scalar) | Means |
+
+Conventional signs of good fit are RMSEA up to 0.05 (acceptable to 0.08), CFI from 0.95 (some accept 0.90) and SRMR up to 0.08. They are conventions, not tests, and can disagree. The chi-square test rejects almost any model in a large sample.
+
 ## Common errors
 
+- Taking a high alpha as proof that the items measure one thing.
+- Freeing parameters because the software suggests it. Free one at a time, with a reason, and report each change. On the same data this is exploration.
+- Comparing country means of an index without testing scalar invariance.
+- Reading a list experiment without checking for a design effect, floors and ceilings.
 - Averaging codes such as 77, 88 and 99 as if they were answers.
 - Missing a reversed scale, which turns a fall into a rise.
 - Treating people who were not asked as people who did not answer.
@@ -125,14 +169,20 @@ These verdicts are a starting point. The researcher makes the final call for eac
 
 ## Report
 
-Start with the choices made: option used, whether the researcher chose it or it is a default, and the alternatives. Then return the item map by wave, estimates with standard errors, valid N, each type of missing answer, weighted and unweighted results, and a comparability verdict per item with its reason. Say which weights, strata and PSUs were used. If any are unknown, say that the uncertainty is not design-based.
+Start with the choices made: option used, whether the researcher chose it or it is a default, and the alternatives. Then return the item map by wave, estimates with standard errors, valid N, each type of missing answer, weighted and unweighted results, and a comparability verdict per item with its reason. For a scale, add the full wording of the items, the model and estimator, chi-square with degrees of freedom, RMSEA, CFI, SRMR, standardized loadings, correlations between factors, reliability, every modification with its reason, and the invariance tests. Say which weights, strata and PSUs were used. If any are unknown, say that the uncertainty is not design-based.
 
 ## More detail
 
-- Read [references/reference.md](references/reference.md) for the item map, ESS weights and design variables, standard errors, and measurement invariance.
-- Adapt [examples/compare.R](examples/compare.R) for a working comparison. It covers a reversed scale, four types of missing answer and a changed question. It lets the researcher change the outcome, the treatment of "don't know" and the pooling of countries, and saves the choices with the results. [examples/check.R](examples/check.R) tests it, including seven inputs that must be rejected.
+- Read [references/reference.md](references/reference.md) for the item map, ESS weights and design variables, standard errors, factor models, invariance, vignettes and list experiments, with R and Stata commands.
+- Adapt the example for the question. Each exists in R and in Stata, lets the researcher change the choices, and prints them:
+  - comparison across waves, with a reversed scale, four types of missing answer and a changed question: [examples/compare.R](examples/compare.R), [examples/compare.do](examples/compare.do)
+  - reliability, factor model and invariance: [examples/measure.R](examples/measure.R), [examples/measure.do](examples/measure.do)
+  - anchoring vignettes: [examples/vignettes.R](examples/vignettes.R), [examples/vignettes.do](examples/vignettes.do)
+  - list experiment: [examples/list.R](examples/list.R), [examples/list.do](examples/list.do)
+- The last three R files need [examples/common.R](examples/common.R). [examples/check.R](examples/check.R) tests all four, including thirteen inputs that must be rejected.
 
 The files under More detail are not part of Chat.md. Attach them separately if needed.
+
 
 ## polsci-parties
 # Harmonize parties and coalitions across datasets
@@ -192,7 +242,7 @@ Start with the choices made: option used, whether the researcher chose it or it 
 ## More detail
 
 - Read [references/reference.md](references/reference.md) for the crosswalk fields, Party Facts, and allocation rules.
-- Adapt [examples/harmonize.R](examples/harmonize.R) for a working pipeline. It covers a renaming, a split and a joint list, lets the researcher change the treatment of splits and joint lists, and saves the choices with the results. [examples/check.R](examples/check.R) tests it, including seven inputs that must be rejected.
+- Adapt [examples/harmonize.R](examples/harmonize.R) or, in Stata, [examples/harmonize.do](examples/harmonize.do) for a working pipeline. It covers a renaming, a split and a joint list, lets the researcher change the treatment of splits and joint lists, and saves the choices with the results. [examples/check.R](examples/check.R) tests it, including seven inputs that must be rejected.
 
 The files under More detail are not part of Chat.md. Attach them separately if needed.
 
@@ -201,14 +251,19 @@ The files under More detail are not part of Chat.md. Attach them separately if n
 
 Work in the user's language. Preserve raw files. Use synthetic or approved de-identified inputs. Record source, release, unit, exclusions and software versions. Separate observations, assumptions and interpretations. Ask before changing the estimand, sample or identifying assumptions. Never invent sources or claim execution without logs.
 
-## Which design fits
+## Where does the comparison come from
 
-| Source of variation | Design | Compared units |
-|---|---|---|
-| A reform reaches places at different times | Staggered difference-in-differences | Adopters and places not yet or never treated |
-| A seat is won or lost by a few votes | Close-election regression discontinuity (RDD) | Narrow winners and narrow losers |
-| Profiles with randomly varied attributes | Conjoint experiment | Profiles with different levels of one attribute |
-| None of these | Stop | Say that this skill does not cover the design. Do not force the data into one |
+A coefficient always describes an association. Whether it is an effect depends on the comparison behind it, not on the estimator or the sample size. Start with one question: what would we have to believe for this number to be the effect of interest?
+
+| Source of variation | Design | Compared units | What must be believed | What data can check |
+|---|---|---|---|---|
+| The researcher or a lottery assigns treatment | Experiment | Assigned and not assigned | The draw was respected, no spillovers, no selective attrition | Balance, delivery, attrition |
+| Something outside the study pushes some units into treatment | Instrumental variable (IV) | Units pushed and not pushed | The push is as good as random and matters only through treatment | Strength of the push, balance |
+| A rule assigns treatment at a threshold, such as winning a seat by a few votes | Regression discontinuity (RDD) | Units just above and just below | Nothing else jumps at the threshold, no sorting | Placebo outcomes, counts on each side |
+| A reform reaches some places, at one time or in stages | Difference-in-differences | Changes in adopters and in places not yet or never treated | Without the reform, both would have changed by the same amount | Earlier trends, placebos |
+| Profiles have randomly varied attributes | Conjoint experiment | Profiles with different levels of one attribute | No carryover or order effects | Balance, position, task |
+| None of these, but the common causes are measured | Selection on observables | People with the same values of the controls | No common cause is missing. The diagram is complete | Balance and overlap on measured variables only |
+| None of these, and important common causes are missing | Stop | | | Report an association, or look for another design |
 
 ## The researcher decides
 
@@ -220,6 +275,24 @@ The right treatment depends on the research question. Before estimating, show th
 |---|---|---|---|
 | Estimand | Average effect on the units that identify it | Another population, period or quantity | The question that is answered |
 | Clustering | Level at which treatment is assigned. Respondent in a conjoint | A higher level if shocks are shared | Uncertainty |
+| Scale of the outcome | As measured, in points | Logs or odds | Whether trends are parallel, and the sign of interactions |
+
+**Selection on observables**
+
+| Choice | Default | Alternatives | What it changes |
+|---|---|---|---|
+| Role of each variable | None. The researcher states it with a reason | | Which variables are controls. See the table below |
+| Target of the average | Everyone in the sample (ATE) | The people treated (ATT) | Whose effect is reported |
+| Estimator | One regression per group, then average | Weighting, matching, or a single regression | Model of the outcome or of the treatment. All rely on the same assumption |
+| Variables that change only the outcome | Left out | Included | Precision |
+
+**Experiment or instrumental variable**
+
+| Choice | Default | Alternatives | What it changes |
+|---|---|---|---|
+| Quantity | Effect of assignment (ITT) | Effect of the treatment on those whom the assignment moved (LATE) | The LATE needs the exclusion restriction and monotonicity |
+| Inference | Errors clustered by unit of assignment | Randomization inference | Reliability with few units |
+| Covariates | Only those used in the draw | Others measured before treatment and chosen in advance | Precision, not identification |
 
 **Staggered reform**
 
@@ -249,21 +322,45 @@ If the researcher does not answer, use the defaults, mark the output as provisio
 
 Some steps are not optional. State the estimand before estimating, report the number of clusters, show the diagnostics even when they are unfavorable, and separate what the design identifies from what the author would like to claim.
 
+## Which variables to control for
+
+Draw the causal diagram first. A missing arrow is a strong claim, so give the reason for it. Then classify every candidate:
+
+| Role | Control? |
+|---|---|
+| Common cause of treatment and outcome (confounder) | Yes |
+| Changed by the treatment (mediator, anything measured afterwards) | No, unless the question is about a direct effect, which needs further assumptions |
+| Caused by both treatment and outcome, or by their causes (collider) | No |
+| Changes only the outcome | Optional. It can add precision |
+| Changes only the treatment (instrument) | No. It can amplify the bias from missing confounders |
+| Changes the size of the effect | Consider an interaction, if measured before treatment |
+
+- Selecting the sample is also controlling: voters only, panel stayers only, respondents who passed an attention check.
+- In a survey, attitudes measured in the same wave can be consequences of the treatment.
+- One question needs one diagram, one set of controls and one coefficient to interpret. Report the coefficients of the controls if useful, and say that they are not effects.
+
 ## Steps
 
-1. Specify units, eligibility, timing, outcome, counterfactual and estimand. Draw a timeline.
+1. Specify units, eligibility, timing, outcome, counterfactual and estimand. Draw a timeline and, when treatment was not randomized, the causal diagram.
 2. Identify the comparison that produces the estimate:
-   - **Staggered reform:** map adoption cohorts against never-treated or not-yet-treated controls. Flag anticipation, spillovers and unsupported horizons.
+   - **Selection on observables:** give each variable a role and a reason, and check that both groups contain similar people.
+   - **Experiment:** find who made the draw, at what level and within which blocks. Check that treatment was delivered.
+   - **Instrumental variable:** argue independence and exclusion separately. A random instrument can still violate exclusion.
+   - **Reform:** map adoption cohorts against never-treated or not-yet-treated controls. Flag anticipation, spillovers, other changes at the same time and unsupported horizons.
    - **Close elections:** check that votes alone decide the seat, keep one row per contest, and list what else changes at the cutoff.
    - **Conjoint:** obtain the randomization probabilities and any excluded combinations. Check them against the data.
 3. Check assignment-level dependence, number of clusters and post-treatment controls. Pre-trends alone cannot establish identification.
 4. Run the diagnostics below.
-5. Return an assumption-by-evidence matrix, falsification test and strongest justified claim.
+5. Ask what case knowledge can say about each assumption: who assigned the treatment, why these units, what else happened. Most threats are settled there, not by a test.
+6. Return an assumption-by-evidence matrix, falsification test and strongest justified claim.
 
 ## Diagnostics
 
 | Design | Report | What it cannot show |
 |---|---|---|
+| Selection on observables | Standardized differences before and after adjustment, overlap, sensitivity to an unmeasured confounder | That no common cause is missing |
+| Experiment | Treatment received by group, joint balance test, attrition by group | Effects outside the setting |
+| Instrumental variable | OLS, first stage and its F, reduced form, IV estimate, Anderson-Rubin interval | That the instrument matters only through treatment |
 | Staggered reform | Effects before adoption, cohorts behind each horizon, a robust estimator beside two-way fixed effects | That trends would have stayed parallel |
 | Close elections | Count of contests on each side, jump in earlier outcomes, several bandwidths | Effects in safe seats |
 | Conjoint | Balance of levels, effect of profile position, stability across tasks | Behavior in a real election |
@@ -272,6 +369,8 @@ A test that finds nothing is weak evidence when the study has little power. Repo
 
 ## Limits on the claim
 
+- **Compliers.** An IV estimate describes units that the instrument moved. It can exceed OLS because those units differ, or because exclusion fails.
+- **Treated units.** Difference-in-differences gives the effect on places that adopted, not on all places.
 - **Winner traits.** Comparing narrow wins by women and men, or by two parties, gives the effect of electing that type of candidate in those districts. It does not isolate the trait, because candidates who reach a close race differ in other ways.
 - **Local effects.** A close-election estimate describes competitive contests.
 - **AMCE and majorities.** A positive AMCE does not mean that most voters prefer the attribute.
@@ -280,7 +379,14 @@ A test that finds nothing is weak evidence when the study has little power. Repo
 ## Common errors
 
 - Using two-way fixed effects for staggered adoption without checking for effects that vary by cohort or over time.
+- Adding controls to improve fit, or to make a coefficient look robust. A control is a claim about causes, and a stable coefficient is not proof.
 - Controlling for variables that the treatment can change.
+- Reading the coefficients of the controls as effects.
+- Running the two stages of an IV by hand. The coefficient is right and the standard error is wrong.
+- Calling an instrument valid because it is strong, or because it is random.
+- Comparing people who received a treatment with people who refused it, inside an experiment.
+- Concluding that two effects differ because only one is significant. Test the difference.
+- Reading an interval that includes zero as proof of no effect.
 - Entering both candidates of the same contest as two observations in an RDD.
 - Choosing the bandwidth after seeing the results.
 - Clustering by region when a reform is assigned by country.
@@ -292,10 +398,17 @@ Start with the choices made: option used, whether the researcher chose it or it 
 
 ## More detail
 
-- Read [references/reference.md](references/reference.md) for estimators, R packages, assumptions and sources for each design.
-- Adapt the example for the design: [examples/staggered.R](examples/staggered.R), [examples/close-elections.R](examples/close-elections.R) or [examples/conjoint.R](examples/conjoint.R). Each needs [examples/common.R](examples/common.R), lets the researcher change the choices, and saves them with the results. [examples/check.R](examples/check.R) tests them, including eleven inputs that must be rejected.
+- Read [references/reference.md](references/reference.md) for estimators, R and Stata commands, assumptions and sources for each design.
+- Adapt the example for the design. Each exists in R and in Stata, lets the researcher change the choices, and prints them:
+  - controls and sensitivity: [examples/controls.R](examples/controls.R), [examples/controls.do](examples/controls.do), with the declared roles in [examples/roles.csv](examples/roles.csv)
+  - experiment and instrumental variable: [examples/experiment.R](examples/experiment.R), [examples/experiment.do](examples/experiment.do)
+  - staggered reform: [examples/staggered.R](examples/staggered.R), [examples/staggered.do](examples/staggered.do)
+  - close elections: [examples/close-elections.R](examples/close-elections.R), [examples/close-elections.do](examples/close-elections.do)
+  - conjoint: [examples/conjoint.R](examples/conjoint.R), [examples/conjoint.do](examples/conjoint.do)
+- The R files need [examples/common.R](examples/common.R). [examples/check.R](examples/check.R) tests them, including nineteen inputs that must be rejected.
 
 The files under More detail are not part of Chat.md. Attach them separately if needed.
+
 
 ## polsci-process-tracing
 # Choose cases and evaluate competing mechanisms
@@ -457,16 +570,85 @@ Start with the choices made: option used, whether the researcher chose it or it 
 ## More detail
 
 - Read [references/reference.md](references/reference.md) for the codebook format, a prompt template, agreement and error measures, the correction method, and sources.
-- Adapt [examples/validate.R](examples/validate.R) to check labels and correct a comparison between parties. Its choices can be changed and are saved with the results. [examples/codebook.csv](examples/codebook.csv) shows a codebook with borderline examples. [examples/check.R](examples/check.R) tests the script, including seven inputs that must be rejected.
+- Adapt [examples/validate.R](examples/validate.R) or, in Stata, [examples/validate.do](examples/validate.do) to check labels and correct a comparison between parties. Its choices can be changed and are saved with the results. [examples/codebook.csv](examples/codebook.csv) shows a codebook with borderline examples. [examples/check.R](examples/check.R) tests the script, including seven inputs that must be rejected.
 
 The files under More detail are not part of Chat.md. Attach them separately if needed.
 
 ## polsci-replication
-# Reconcile R and Stata estimates
+# Reproduce results and reconcile R and Stata
 
 Work in the user's language. Preserve raw files. Use synthetic or approved de-identified inputs. Record source, release, unit, exclusions and software versions. Separate observations, assumptions and interpretations. Ask before changing the estimand, sample or identifying assumptions. Never invent sources or claim execution without logs.
 
-1. Freeze a common input and compare sorted sample keys, missing codes and weights.
-2. Align reference categories, fixed effects, dropped groups, variance estimator and finite-sample corrections.
-3. Run each script independently. Compare N, point estimates, standard errors and intervals against declared tolerances.
-4. Trace the first mismatch to sample, specification or computation. Return commands, logs and pass/fail per quantity.
+## What kind of replication
+
+| Task | Question | Data and model |
+|---|---|---|
+| Reproduce | Do the authors' data and code give the published numbers? | Same data, same model |
+| Reconcile | Why do two programs or two versions differ? | Same data, model meant to be the same |
+| Test robustness | Does the conclusion survive other reasonable choices? | Same data, other models |
+| Replicate | Does the finding hold elsewhere? | New data |
+
+Name the task first. A result that cannot be reproduced is not the same as a wrong conclusion, and a result that can be reproduced is not thereby right.
+
+## The researcher decides
+
+The right treatment depends on the research question. Before running anything, show the choices below that apply, with the default, the alternatives and what each one changes. Ask the researcher to choose. Never present a default as the only correct option.
+
+| Choice | Default | Alternatives | What it changes |
+|---|---|---|---|
+| Reference result | The published table | The authors' output files, or one of two programs | What counts as a mismatch |
+| Tolerance between programs | Relative difference below 0.000001 | A stated looser value for iterative or simulated estimates | Which differences are investigated |
+| Tolerance against a published table | Agreement after rounding to the printed digits | Same sign and significance, reported as such | Strictness |
+| Small-sample correction of clustered errors | The one used in the original | Fixed effects nested in clusters counted or not | Standard errors, more when each cluster has few observations |
+| Robustness checks | None until the original is reproduced. Then a list written before seeing results | Every combination of stated choices | Risk of selecting results |
+
+If the researcher does not answer, use the defaults, mark the output as provisional and list the open choices. Record every choice, who made it and why. When a choice could change the conclusion, show the results under at least one alternative.
+
+Some steps are not optional. Leave the original files untouched, keep the logs of both programs, run each script independently in a clean session, and report every mismatch, including those that do not change the conclusion.
+
+## Steps
+
+1. Record what was received: files, versions, dates and checksums. Note what is missing.
+2. Run the original code before editing it. List each change needed to make it run, such as paths or packages, separately from changes that affect results.
+3. Freeze a common input. Give both programs the same file, and save from each the rows that it used.
+4. Compare in this order and stop at the first level that differs. Later levels cannot be judged until the earlier ones agree.
+
+| Level | Compare | Frequent causes |
+|---|---|---|
+| Sample | Keys of the rows used | Missing codes, filters, identifiers with leading zeros, dropped singletons |
+| Data | Values of every variable on the same rows | Recoding, missing treated as a large number, numeric precision, dates |
+| Specification | Terms and coefficients | Reference categories, fixed effects, interactions, type of weight |
+| Standard errors | Errors, and whether their ratio is constant across terms | Constant ratio: finite-sample correction. Changing ratio: another estimator or cluster |
+| Intervals | Limits and p-values | t or normal distribution, degrees of freedom |
+
+5. Explain the difference by producing it: change one decision in one program and show that the numbers then agree. A cause that has not been reproduced is a hypothesis.
+6. Return pass or fail for each quantity, the first level that differs, its cause, and the commands and logs.
+
+## Robustness after reproduction
+
+- Ask what each check tests: sample, measurement, specification or inference.
+- Change one choice at a time first, then combinations.
+- Show all the results that were run, not only those that agree or disagree.
+- A result that loses significance has not become zero. Compare estimates and intervals.
+- Be fair to the authors. Describe the difference, contact them before publishing, and separate errors from choices that others would make differently.
+
+## Common errors
+
+- Changing the code until the numbers match, without knowing why they did not.
+- Comparing standard errors when the samples differ.
+- In Stata, writing `x > 25` when `x` can be missing: missing counts as larger than any number.
+- Reading an identifier such as 001 as a number in one program and as text in the other.
+- Treating weights as the same because both programs accept them. In Stata `pweight`, `aweight` and `fweight` give different errors.
+- Random numbers without a seed, and seeds expected to give the same draws in R and Stata.
+- Reporting "replicated" without saying which quantities, and with what tolerance.
+
+## Report
+
+Start with the choices made: option used, whether the researcher chose it or it is a default, and the alternatives. Then return a table with each published quantity, the reproduced value, the tolerance and pass or fail, the first level that differs with its cause, the changes made to the code, software versions, and what could not be run and why.
+
+## More detail
+
+- Read [references/reference.md](references/reference.md) for a table of differences between R and Stata, the contents of a replication package, and sources.
+- Adapt [examples/model.R](examples/model.R) and [examples/model.do](examples/model.do), which estimate one model with the frequent causes of disagreement written as options, and [examples/reconcile.R](examples/reconcile.R), which finds the first level that differs. [examples/check.R](examples/check.R) tests them, including four inputs that must be rejected.
+
+The files under More detail are not part of Chat.md. Attach them separately if needed.

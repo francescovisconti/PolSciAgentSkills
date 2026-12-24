@@ -3,12 +3,12 @@
 Research protocols for political science. Each skill can be read independently. The executable examples use synthetic data.
 
 - [polsci-elections](skills/polsci-elections/SKILL.md) — Audit turnout and party vote shares across elections
-- [polsci-survey](skills/polsci-survey/SKILL.md) — Compare political attitudes across survey waves
+- [polsci-survey](skills/polsci-survey/SKILL.md) — Measure political attitudes and compare them across waves and countries
 - [polsci-parties](skills/polsci-parties/SKILL.md) — Harmonize parties and coalitions across datasets
-- [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Design and review studies of reforms, close elections and conjoint experiments
+- [polsci-causal-design](skills/polsci-causal-design/SKILL.md) — Choose controls and review studies of reforms, close elections, experiments and instrumental variables
 - [polsci-process-tracing](skills/polsci-process-tracing/SKILL.md) — Choose cases and evaluate competing mechanisms within them
 - [polsci-political-text](skills/polsci-political-text/SKILL.md) — Code political texts, with or without a language model, and validate the labels
-- [polsci-replication](skills/polsci-replication/SKILL.md) — Reconcile R and Stata estimates
+- [polsci-replication](skills/polsci-replication/SKILL.md) — Reproduce results, reconcile R and Stata, and prepare replication packages
 
 ## Acknowledgments
 
@@ -45,30 +45,38 @@ A longer election example compares two elections in which municipalities merge a
 
 Turnout rises by 3.0 points among registered voters and falls by 2.7 points in the voting-age population. The scripts accept other definitions, listed at the top of each file.
 
-The party example needs only R. The second command must end with `OK: parties example and 7 failure cases`.
+The party example exists in R and in Stata. The R check must end with `OK: parties example and 7 failure cases`, and the do-file prints `OK: Stata matches the expected values`.
 
     Rscript --vanilla skills/polsci-parties/examples/harmonize.R
     Rscript --vanilla skills/polsci-parties/examples/check.R
+    stata-se -b do skills/polsci-parties/examples/harmonize.do skills/polsci-parties/examples
 
 A joint list keeps its 210 votes as one unit. A naive join counts them twice and raises the 2022 total from 1,000 to 1,210.
 
 How to treat joint lists and splits is a research choice. The script prints the option used and its alternatives, saves them in `result-choices.csv`, and accepts `--allocate=previous_votes` and `--splits=combined`. With splits combined, the Liberal Union gains 2 points in 2022 instead of losing 11.
 
-The survey example also needs only R. The second command must end with `OK: survey example and 7 failure cases`.
+The survey examples exist in R and in Stata. The last R command must end with `OK: survey examples and 13 failure cases`, and each do-file prints `OK: Stata matches the expected values`.
 
     Rscript --vanilla skills/polsci-survey/examples/compare.R
+    Rscript --vanilla skills/polsci-survey/examples/measure.R
+    Rscript --vanilla skills/polsci-survey/examples/vignettes.R
+    Rscript --vanilla skills/polsci-survey/examples/list.R
     Rscript --vanilla skills/polsci-survey/examples/check.R
+    stata-se -b do skills/polsci-survey/examples/measure.do skills/polsci-survey/examples
 
-It compares trust in parliament across two waves. In wave 1 the scale is reversed, and "don't know" is coded 88. In country Y the raw codes show the share scoring 6 to 10 rising from 27% to 67%. After recoding and weighting it falls from 72% to 50%, with a standard error of 13.6 points for the change. The script accepts `--outcome=mean`, `--dontknow=denominator` and `--pool=countries_equal` or `--pool=population`, and saves the options used.
+The first compares trust in parliament across two waves. In wave 1 the scale is reversed, and "don't know" is coded 88. In country Y the raw codes show the share scoring 6 to 10 rising from 27% to 67%. After recoding and weighting it falls from 72% to 50%, with a standard error of 13.6 points for the change. The script accepts `--outcome=mean`, `--dontknow=denominator` and `--pool=countries_equal` or `--pool=population`, and saves the options used. The other three test whether two countries can be compared on a scale, correct for a different use of the answers with vignettes, and estimate a sensitive behavior with a list experiment.
 
-The causal design examples need only R. The last command must end with `OK: causal-design examples and 11 failure cases`.
+The causal design examples exist in R and in Stata. The last R command must end with `OK: causal-design examples and 19 failure cases`, and each do-file prints `OK: Stata matches the expected values`.
 
+    Rscript --vanilla skills/polsci-causal-design/examples/controls.R
+    Rscript --vanilla skills/polsci-causal-design/examples/experiment.R
     Rscript --vanilla skills/polsci-causal-design/examples/staggered.R
     Rscript --vanilla skills/polsci-causal-design/examples/close-elections.R
     Rscript --vanilla skills/polsci-causal-design/examples/conjoint.R
     Rscript --vanilla skills/polsci-causal-design/examples/check.R
+    stata-se -b do skills/polsci-causal-design/examples/controls.do skills/polsci-causal-design/examples
 
-They cover a reform adopted in different years, narrowly won seats and a candidate-choice experiment. In the staggered example the true average effect is 2.11 points. The group-time estimate is 1.88 and two-way fixed effects give 1.50. Each script accepts other research choices, listed at the top of the file.
+The Stata versions of the other four files run in the same way. The examples cover the choice of control variables, a canvassing experiment analyzed with an instrumental variable, a reform adopted in different years, narrowly won seats and a candidate-choice experiment. In the first, the coefficient falls from 5.2 to 3.1 when a variable affected by both treatment and outcome is added as a control. In the staggered example the true average effect is 2.11 points. The group-time estimate is 1.88 and two-way fixed effects give 1.50. Each script accepts other research choices, listed at the top of the file.
 
 The process tracing examples choose cases after a regression, in R and in Stata, and weigh evidence between two mechanisms, in R. The last R command must end with `OK: process-tracing examples and 7 failure cases`, and the do-file prints `OK: Stata matches the expected values`.
 
@@ -79,12 +87,20 @@ The process tracing examples choose cases after a regression, in R and in Stata,
 
 The four regions that the regression predicts worst all had a plant closure, which the model leaves out.
 
-The political text example needs only R and calls no language model: its labels are synthetic. The second command must end with `OK: political-text example and 7 failure cases`.
+The political text example exists in R and in Stata and calls no language model: its labels are synthetic. The R check must end with `OK: political-text example and 7 failure cases`, and the do-file prints `OK: Stata matches the expected values`.
 
     Rscript --vanilla skills/polsci-political-text/examples/validate.R
     Rscript --vanilla skills/polsci-political-text/examples/check.R
+    stata-se -b do skills/polsci-political-text/examples/validate.do skills/polsci-political-text/examples
 
 The model labels put the gap between two parties at 11.2 points. The true gap is 4.6. Corrected with a sample coded by people, the estimate is 2.5 with a standard error of 3.0.
+
+The replication example estimates one model in R and in Stata and finds the first level at which two results differ. The third command must report no difference, and the last must end with `OK: replication example and 4 failure cases`.
+
+    Rscript --vanilla skills/polsci-replication/examples/model.R
+    stata-se -b do skills/polsci-replication/examples/model.do skills/polsci-replication/examples
+    Rscript --vanilla skills/polsci-replication/examples/reconcile.R r stata
+    Rscript --vanilla skills/polsci-replication/examples/check.R
 
 ## Contribute
 
