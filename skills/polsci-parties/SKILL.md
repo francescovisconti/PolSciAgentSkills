@@ -60,4 +60,4 @@ Start with the choices made: option used, whether the researcher chose it or it 
 ## More detail
 
 - Read [references/reference.md](references/reference.md) for the crosswalk fields, Party Facts, and allocation rules.
-- Adapt [examples/harmonize.R](examples/harmonize.R) for a working pipeline. It covers a renaming, a split and a joint list, lets the researcher change the treatment of splits and joint lists, and saves the choices with the results. [examples/check.R](examples/check.R) tests it, including seven inputs that must be rejected.
+- Adapt [examples/harmonize.R](examples/harmonize.R) or, in Stata, [examples/harmonize.do](examples/harmonize.do) for a working pipeline. It covers a renaming, a split and a joint list, lets the researcher change the treatment of splits and joint lists, and saves the choices with the results. [examples/check.R](examples/check.R) tests it, including seven inputs that must be rejected.

@@ -45,10 +45,11 @@ A longer election example compares two elections in which municipalities merge a
 
 Turnout rises by 3.0 points among registered voters and falls by 2.7 points in the voting-age population. The scripts accept other definitions, listed at the top of each file.
 
-The party example needs only R. The second command must end with `OK: parties example and 7 failure cases`.
+The party example exists in R and in Stata. The R check must end with `OK: parties example and 7 failure cases`, and the do-file prints `OK: Stata matches the expected values`.
 
     Rscript --vanilla skills/polsci-parties/examples/harmonize.R
     Rscript --vanilla skills/polsci-parties/examples/check.R
+    stata-se -b do skills/polsci-parties/examples/harmonize.do skills/polsci-parties/examples
 
 A joint list keeps its 210 votes as one unit. A naive join counts them twice and raises the 2022 total from 1,000 to 1,210.
 
@@ -77,10 +78,11 @@ The causal design examples exist in R and in Stata. The last R command must end 
 
 The Stata versions of the other four files run in the same way. The examples cover the choice of control variables, a canvassing experiment analyzed with an instrumental variable, a reform adopted in different years, narrowly won seats and a candidate-choice experiment. In the first, the coefficient falls from 5.2 to 3.1 when a variable affected by both treatment and outcome is added as a control. In the staggered example the true average effect is 2.11 points. The group-time estimate is 1.88 and two-way fixed effects give 1.50. Each script accepts other research choices, listed at the top of the file.
 
-The political text example needs only R and calls no language model: its labels are synthetic. The second command must end with `OK: political-text example and 7 failure cases`.
+The political text example exists in R and in Stata and calls no language model: its labels are synthetic. The R check must end with `OK: political-text example and 7 failure cases`, and the do-file prints `OK: Stata matches the expected values`.
 
     Rscript --vanilla skills/polsci-political-text/examples/validate.R
     Rscript --vanilla skills/polsci-political-text/examples/check.R
+    stata-se -b do skills/polsci-political-text/examples/validate.do skills/polsci-political-text/examples
 
 The model labels put the gap between two parties at 11.2 points. The true gap is 4.6. Corrected with a sample coded by people, the estimate is 2.5 with a standard error of 3.0.
 
